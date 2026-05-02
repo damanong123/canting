@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食堂餐厅经营游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 注册/登录页面 -->
+    <div id="authPage" class="page active">
+        <div class="auth-container">
+            <h1>🍽️ 食堂餐厅经营游戏</h1>
+            <div class="auth-tabs">
+                <button id="loginTab" class="tab active">登录</button>
+                <button id="registerTab" class="tab">注册</button>
+            </div>
+            
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginUsername">用户名</label>
+                    <input type="text" id="loginUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+                <p id="loginError" class="error-message"></p>
+            </form>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerUsername">用户名</label>
+                    <input type="text" id="registerUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPasswordConfirm">确认密码</label>
+                    <input type="password" id="registerPasswordConfirm" name="passwordConfirm" required>
+                </div>
+                <button type="submit" class="btn btn-primary">注册</button>
+                <p id="registerError" class="error-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 餐厅主页面 -->
+    <div id="restaurantPage" class="page">
+        <div class="top-bar">
+            <div class="user-info">
+                <span id="userName">欢迎，玩家</span>
+                <span class="balance">💰 余额: <span id="userBalance">100</span> 元</span>
+            </div>
+            <div class="game-controls">
+                <button id="inventoryBtn" class="btn btn-secondary">📦 食材仓库</button>
+                <button id="restockBtn" class="btn btn-success">🛒 补货</button>
+            </div>
+        </div>
+
+        <div class="restaurant-container">
+            <div class="restaurant-floor">
+                <div class="kitchen-area">
+                    <div class="kitchen">
+                        <h3>👨‍🍳 厨房</h3>
+                        <div id="kitchenStatus" class="kitchen-status">
+                            <div class="cooking-info">
+                                <p>当前正在制作中:</p>
+                                <div id="cookingList" class="cooking-list">
+                                    <p class="no-cooking">暂无订单</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dining-area">
+                    <h3>🍴 用餐区</h3>
+                    <div class="tables-container" id="tablesContainer">
+                        <!-- 桌子会通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="inventory-status">
+                <span>食材库存: </span>
+                <span class="inventory-item">🍅 西红柿: <span id="inventory-tomato">10</span></span>
+                <span class="inventory-item">🥚 鸡蛋: <span id="inventory-egg">10</span></span>
+                <span class="inventory-item">🥔 土豆: <span id="inventory-potato">10</span></span>
+                <span class="inventory-item">🥩 牛肉: <span id="inventory-beef">10</span></span>
+                <span class="inventory-item">🍗 鸡肉: <span id="inventory-chicken">10</span></span>
+                <span class="inventory-item">🍚 米饭: <span id="inventory-rice">10</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 菜单弹窗 -->
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 菜单</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="menuItems" class="menu-items">
+                    <!-- 菜单项会通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 食材仓库弹窗 -->
+    <div id="inventoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📦 食材仓库</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="inventoryList" class="inventory-list">
+                    <!-- 食材列表会通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 补货弹窗 -->
+    <div id="restockModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 补货</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="restockForm">
+                    <div class="form-group">
+                        <label for="restockIngredient">选择食材</label>
+                        <select id="restockIngredient" required>
+                            <option value="tomato">🍅 西红柿 (2元/个)</option>
+                            <option value="egg">🥚 鸡蛋 (2元/个)</option>
+                            <option value="potato">🥔 土豆 (2元/个)</option>
+                            <option value="beef">🥩 牛肉 (2元/个)</option>
+                            <option value="chicken">🍗 鸡肉 (2元/个)</option>
+                            <option value="rice">🍚 米饭 (2元/个)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="restockAmount">数量</label>
+                        <input type="number" id="restockAmount" min="1" max="50" value="10" required>
+                    </div>
+                    <div class="form-group">
+                        <p class="restock-cost">预计费用: <span id="restockCost">20</span> 元</p>
+                    </div>
+                    <button type="submit" class="btn btn-primary">确认补货</button>
+                    <p id="restockError" class="error-message"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
