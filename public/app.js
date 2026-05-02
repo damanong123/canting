@@ -291,6 +291,8 @@ function handleTableClick(tableId) {
         
         if (orderStatus === 'ready') {
             serveFood(tableId);
+        } else if (orderStatus === 'eating') {
+            return;
         } else if (orderStatus !== 'cooking') {
             showMenu(tableId);
         }
@@ -517,21 +519,33 @@ async function serveFood(tableId) {
                         updateUserDisplay();
                     }
                     
-                    table.classList.remove('occupied');
-                    delete tableOrders[tableId];
-                    
-                    const status = table.querySelector('.table-status');
-                    if (status) {
-                        status.remove();
-                    }
+                    tableOrders[tableId] = 'eating';
+                    updateTableStatus(tableId, '正在用餐', 'eating');
                     
                     await loadInventory();
                     await loadMenu();
+                    
+                    setTimeout(() => {
+                        finishEating(tableId);
+                    }, 5000);
                 }
             }
         }
     } catch (error) {
         console.error('上菜失败:', error);
+    }
+}
+
+function finishEating(tableId) {
+    const table = document.querySelector(`[data-table-id="${tableId}"]`);
+    if (!table) return;
+    
+    table.classList.remove('occupied');
+    delete tableOrders[tableId];
+    
+    const status = table.querySelector('.table-status');
+    if (status) {
+        status.remove();
     }
 }
 

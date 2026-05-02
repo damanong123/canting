@@ -597,6 +597,11 @@ body {
     background: #3498db;
 }
 
+.table-status.eating {
+    background: #9b59b6;
+    animation: pulse 1s infinite;
+}
+
 @media (max-width: 1200px) {
     .tables-container {
         grid-template-columns: repeat(2, 1fr);
